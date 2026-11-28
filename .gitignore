@@ -13,8 +13,10 @@ build/
 npm-debug.log*
 *.md
 **/*.md
+!README.md
 *.pem
 *.key
 *.tar
 *.tar.gz
 *.pptx
+*.pdf
