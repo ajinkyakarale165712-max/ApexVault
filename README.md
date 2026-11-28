@@ -1,3 +1,8 @@
+- **Project Report (View Live with Clickable Links):**
+[Open ApexVault Report PDF](https://ajinkyakarale165712-max.github.io/ApexVault/ApexVault_Project_Report_Final.pdf)
+
+
+
 # ApexVault & ApexDesk
 
 **ApexVault** (public platform portal) and **ApexDesk** (authenticated equity trading terminal) form a containerized full-stack retail trading application engineered for graceful degradation under external market-API blackouts, database-level atomic balance protection, and automated container recovery.
