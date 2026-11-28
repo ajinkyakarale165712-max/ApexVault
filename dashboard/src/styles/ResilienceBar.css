@@ -1,0 +1,197 @@
+/* Global Fail-Safe Drill Banner (Inline Sticky Bar — Never Overlaps Controls) */
+.resilience-banner {
+  position: sticky;
+  top: 54px;
+  z-index: 1010;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 9px 22px;
+  background-color: #fffbeb;
+  border-bottom: 1px solid #f59e0b;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  color: #92400e;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.resilience-banner-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.resilience-banner-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+  background-color: #d97706;
+  animation: resiliencePulse 1.2s ease-in-out infinite;
+}
+
+@keyframes resiliencePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.resilience-banner-title {
+  margin: 0 0 2px;
+  font-weight: 700;
+  color: #78350f;
+  font-size: 0.82rem;
+}
+
+.resilience-banner-sub {
+  margin: 0;
+  color: #92400e;
+  font-size: 0.76rem;
+}
+
+.resilience-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.resilience-countdown-pill {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background-color: #fef3c7;
+  border: 1px solid #fcd34d;
+  color: #78350f;
+  font-weight: 700;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.resilience-reconnect-btn {
+  padding: 5px 11px;
+  border-radius: 5px;
+  border: 1px solid #d97706;
+  background-color: #ffffff;
+  color: #92400e;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.resilience-reconnect-btn:hover:not(:disabled) {
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+.resilience-reconnect-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.resilience-banner-dismiss {
+  border: none;
+  background: transparent;
+  color: #92400e;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.resilience-banner-dismiss:hover {
+  background-color: #fef3c7;
+  color: #78350f;
+}
+
+/* Floating Toast Notifications (Top-Right so Bottom Buy/Sell Modal Is Never Covered) */
+.resilience-toast-stack {
+  position: fixed;
+  right: 18px;
+  top: 66px;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(92vw, 370px);
+  pointer-events: none;
+}
+
+.resilience-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #387ed1;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+  color: #1e293b;
+  font-size: 0.79rem;
+  line-height: 1.4;
+}
+
+.resilience-toast.success {
+  border-left-color: #16a34a;
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.resilience-toast.warning {
+  border-left-color: #d97706;
+  background-color: #fffbeb;
+  border-color: #fde68a;
+}
+
+.resilience-toast.error {
+  border-left-color: #dc2626;
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+.resilience-toast-body {
+  min-width: 0;
+}
+
+.resilience-toast-title {
+  margin: 0 0 2px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #0f172a;
+}
+
+.resilience-toast-msg {
+  margin: 0;
+  color: #334155;
+  font-size: 0.76rem;
+}
+
+.resilience-toast-close {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.resilience-toast-close:hover {
+  color: #0f172a;
+}

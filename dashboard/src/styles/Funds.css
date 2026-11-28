@@ -1,0 +1,375 @@
+@keyframes fundsPanelSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.funds-root {
+  font-variant-numeric: tabular-nums;
+  color: #1e293b;
+  padding-bottom: 28px;
+}
+
+.funds-topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 6px 0 18px;
+  border-bottom: 1px solid #eaeef3;
+  margin-bottom: 20px;
+}
+
+.funds-topbar-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.funds-topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.funds-btn {
+  border: none;
+  border-radius: 4px;
+  padding: 9px 18px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.12s ease,
+    background-color 0.15s ease;
+}
+
+.funds-btn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.funds-btn:focus-visible {
+  outline: 2px solid #387ed1;
+  outline-offset: 2px;
+}
+
+.funds-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.funds-btn-add {
+  background-color: #4caf50;
+  color: #ffffff;
+}
+
+.funds-btn-add:focus-visible {
+  outline-color: #4caf50;
+}
+
+.funds-btn-withdraw {
+  background-color: #387ed1;
+  color: #ffffff;
+}
+
+.funds-btn-cancel {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.funds-btn-cancel:hover:not(:disabled) {
+  background-color: #e2e8f0;
+  opacity: 1;
+}
+
+/* Deposit / Withdraw Drawer */
+.funds-action-panel {
+  background: #ffffff;
+  border: 1px solid #dce4ee;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  animation: fundsPanelSlide 0.16s ease-out;
+}
+
+.funds-action-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.funds-action-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.funds-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.funds-preset-chip {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.funds-preset-chip:hover:not(:disabled) {
+  border-color: #387ed1;
+  color: #387ed1;
+  background-color: #eff6ff;
+}
+
+.funds-preset-chip:focus-visible {
+  outline: 2px solid #387ed1;
+  outline-offset: 1px;
+}
+
+.funds-preset-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.funds-action-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.funds-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #1e293b;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.funds-input:focus {
+  border-color: #387ed1;
+}
+
+.funds-input:disabled {
+  background-color: #f8fafc;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.funds-inline-warn {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: #dc2626;
+}
+
+.funds-feedback {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.83rem;
+}
+
+.funds-feedback.success {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.funds-feedback.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* Main Two-Column Grid */
+.funds-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .funds-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.funds-card {
+  background: #ffffff;
+  border: 1px solid #eaeef3;
+  border-radius: 8px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+}
+
+.funds-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.funds-section-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.funds-util-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #387ed1;
+  background-color: #eff6ff;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Margin Utilization Bar */
+.funds-util-wrap {
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background-color: #f8fafc;
+  border: 1px solid #eaeef3;
+  border-radius: 6px;
+}
+
+.funds-util-track {
+  width: 100%;
+  height: 7px;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.funds-util-fill {
+  height: 100%;
+  background-color: #387ed1;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.funds-util-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.funds-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  font-size: 0.86rem;
+}
+
+.funds-row-label {
+  color: #64748b;
+}
+
+.funds-row-val {
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.funds-row-val.highlight {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #387ed1;
+}
+
+.funds-divider {
+  border: none;
+  border-top: 1px solid #f1f5f9;
+  margin: 8px 0;
+}
+
+/* Commodity Card */
+.funds-commodity-box {
+  text-align: center;
+  padding: 36px 24px;
+}
+
+.funds-commodity-text {
+  margin: 0 0 16px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+.funds-commodity-active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.funds-commodity-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #166534;
+  background-color: #dcfce7;
+  border: 1px solid #bbf7d0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.funds-commodity-heading {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+@media (max-width: 640px) {
+  .funds-topbar {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 520px) {
+  .funds-input {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .funds-card {
+    padding: 16px 18px;
+  }
+}

@@ -1,0 +1,478 @@
+@keyframes bwSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.buy-window-container {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 448px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #dce4ee;
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+  z-index: 1120;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  animation: bwSlideUp 0.18s ease-out;
+}
+
+.buy-window-container form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Colored Header Banner */
+.buy-window-header {
+  flex-shrink: 0;
+  padding: 13px 18px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: background-color 0.18s ease;
+}
+
+.buy-window-header.buy {
+  background-color: #387ed1;
+}
+
+.buy-window-header.sell {
+  background-color: #ff5722;
+}
+
+.buy-window-title-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.buy-window-symbol {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.buy-window-exchange,
+.buy-window-product {
+  flex-shrink: 0;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background-color: rgba(255, 255, 255, 0.22);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.buy-window-product {
+  background-color: rgba(0, 0, 0, 0.16);
+}
+
+/* Quick Buy / Sell Toggle Pill */
+.buy-window-mode-toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  background-color: rgba(0, 0, 0, 0.16);
+  padding: 3px;
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.mode-toggle-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mode-toggle-btn:hover {
+  color: #ffffff;
+}
+
+.mode-toggle-btn.active {
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+.mode-toggle-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+}
+
+/* Inputs Section */
+.buy-window-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+}
+
+/* Context Meta Strip (Held Qty, Avg Cost, Quick-Fill) */
+.buy-window-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 11px;
+  margin-bottom: 14px;
+  background-color: #f8fafc;
+  border: 1px solid #e8edf3;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.buy-window-meta-bar strong {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.quick-fill-btn {
+  margin-left: auto;
+  border: 1px solid #bfdbfe;
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.quick-fill-btn:hover {
+  background-color: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.quick-fill-btn:focus-visible {
+  outline: 2px solid #387ed1;
+  outline-offset: 1px;
+}
+
+.quick-fill-btn.sell {
+  border-color: #fed7aa;
+  background-color: #fff7ed;
+  color: #ea580c;
+}
+
+.quick-fill-btn.sell:hover {
+  background-color: #ffedd5;
+  border-color: #fdba74;
+}
+
+.quick-fill-btn.sell:focus-visible {
+  outline: 2px solid #ff5722;
+  outline-offset: 1px;
+}
+
+.buy-window-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.buy-window-field {
+  position: relative;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 7px 12px 8px;
+  margin: 0;
+  background-color: #ffffff;
+  transition: border-color 0.15s ease;
+}
+
+.buy-window-field.buy:focus-within {
+  border-color: #387ed1;
+}
+
+.buy-window-field.sell:focus-within {
+  border-color: #ff5722;
+}
+
+.buy-window-field legend {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #64748b;
+  padding: 0 5px;
+}
+
+.buy-window-field input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #1e293b;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.buy-window-field.readonly {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.buy-window-field.readonly.compact {
+  padding: 6px 11px 7px;
+}
+
+.buy-window-field.readonly input {
+  color: #475569;
+  cursor: default;
+}
+
+.bw-readonly-val {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.35;
+  user-select: text;
+}
+
+.bw-readonly-val small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.bw-sell-basis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 11px;
+}
+
+.bw-margin-module {
+  margin-top: 12px;
+}
+
+.bw-margin-helper {
+  margin: 6px 2px 0;
+  font-size: 0.73rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.bw-margin-helper strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.bw-exit-note {
+  margin-left: auto;
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #ea580c;
+  background-color: #fff7ed;
+  border: 1px solid #fed7aa;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+/* Live Weighted Avg / Realized P&L Preview Pill */
+.buy-window-calc-pill {
+  margin-top: 11px;
+  padding: 7px 11px;
+  border-radius: 5px;
+  background-color: #f0f7ff;
+  border: 1px solid #d0e3ff;
+  color: #1e40af;
+  font-size: 0.76rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.buy-window-calc-pill.warn {
+  background-color: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.buy-window-calc-pill strong {
+  font-weight: 600;
+}
+
+.buy-window-calc-pill.profit {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.buy-window-calc-pill.loss {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.buy-window-error {
+  margin: 12px 0 0;
+  padding: 8px 11px;
+  border-radius: 5px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: 0.77rem;
+  line-height: 1.4;
+}
+
+.buy-window-outage-warning {
+  margin: 0 0 12px;
+  padding: 9px 11px;
+  border-radius: 6px;
+  background-color: #fffbeb;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.buy-window-outage-warning strong {
+  color: #78350f;
+}
+
+/* Footer & Action Buttons */
+.buy-window-footer {
+  flex-shrink: 0;
+  padding: 13px 18px;
+  background-color: #f8fafc;
+  border-top: 1px solid #eaeef3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.buy-window-margin-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.margin-req-line {
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.margin-req-line strong {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.margin-avail-line {
+  font-size: 0.71rem;
+  color: #64748b;
+}
+
+.buy-window-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.bw-btn {
+  border: none;
+  border-radius: 4px;
+  padding: 9px 18px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.12s ease,
+    background-color 0.15s ease;
+}
+
+.bw-btn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.bw-btn:focus-visible {
+  outline: 2px solid #387ed1;
+  outline-offset: 2px;
+}
+
+.bw-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bw-btn-buy {
+  background-color: #387ed1;
+  color: #ffffff;
+}
+
+.bw-btn-sell {
+  background-color: #ff5722;
+  color: #ffffff;
+}
+
+.bw-btn-sell:focus-visible {
+  outline-color: #ff5722;
+}
+
+.bw-btn-cancel {
+  background-color: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.bw-btn-cancel:hover:not(:disabled) {
+  background-color: #f1f5f9;
+}
+
+@media (max-width: 480px) {
+  .buy-window-container {
+    bottom: 16px;
+  }
+
+  .buy-window-inputs,
+  .bw-sell-basis-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .buy-window-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .buy-window-actions {
+    justify-content: flex-end;
+  }
+}

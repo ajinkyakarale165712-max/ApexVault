@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+    "Helvetica Neue", sans-serif;
+  color: #1e293b;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+a {
+  color: #2563eb;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: #1d4ed8;
+}
+
+#supportHero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+  color: white;
+}
+
+#supportHero a {
+  color: #e0f2fe;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#supportHero a:hover {
+  color: #ffffff;
+}
+
+#supportWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+#supportHero input {
+  padding: 14px 18px;
+  width: 100%;
+  font-size: 15px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  color: #0f172a;
+}

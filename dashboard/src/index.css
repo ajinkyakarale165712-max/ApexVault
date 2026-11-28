@@ -1,0 +1,181 @@
+:root {
+  --apex-bg: #f8fafc;
+  --apex-surface: #ffffff;
+  --apex-surface-hover: #f8fafc;
+  --apex-border: #e6e9ef;
+  --apex-border-light: #f1f5f9;
+
+  --apex-text-primary: #1e293b;
+  --apex-text-secondary: #475569;
+  --apex-text-muted: #64748b;
+
+  --apex-blue: #387ed1;
+  --apex-blue-hover: #2b6cb8;
+  --apex-orange: #ff5722;
+  --apex-orange-hover: #e64a19;
+  --apex-green: #16a34a;
+  --apex-green-hover: #15803d;
+  --apex-red: #dc2626;
+
+  --apex-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --apex-shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --apex-radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--apex-bg);
+  color: var(--apex-text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Shared Semantic Helpers */
+.profit {
+  color: var(--apex-green);
+}
+
+.loss {
+  color: var(--apex-red);
+}
+
+/* ==================== BOOT & SESSION RECOVERY SCREEN ==================== */
+
+@keyframes apexBootSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.apex-boot-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: var(--apex-bg);
+  color: var(--apex-text-muted);
+}
+
+.apex-boot-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid #e2e8f0;
+  border-top-color: var(--apex-orange);
+  border-radius: 50%;
+  animation: apexBootSpin 0.7s linear infinite;
+}
+
+.apex-boot-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.apex-boot-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 24px;
+  background-color: var(--apex-surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: var(--apex-shadow-md);
+  text-align: center;
+}
+
+.apex-boot-title {
+  margin: 0 0 8px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--apex-text-primary);
+}
+
+.apex-boot-error {
+  margin: 0 0 18px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--apex-text-secondary);
+}
+
+.apex-boot-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.apex-boot-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.apex-boot-btn.primary {
+  border: none;
+  background-color: var(--apex-blue);
+  color: #ffffff;
+}
+
+.apex-boot-btn.primary:hover {
+  background-color: var(--apex-blue-hover);
+}
+
+.apex-boot-btn.secondary {
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: var(--apex-text-secondary);
+}
+
+.apex-boot-btn.secondary:hover {
+  background-color: #f8fafc;
+}
+
+.apex-boot-btn:focus-visible {
+  outline: 2px solid var(--apex-blue);
+  outline-offset: 2px;
+}

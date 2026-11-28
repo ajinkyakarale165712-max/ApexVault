@@ -1,0 +1,183 @@
+.dnc-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dnc-empty {
+  margin: 0;
+  padding: 20px 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.dnc-canvas-wrap {
+  position: relative;
+  height: 196px;
+  width: 100%;
+}
+
+/* Center KPI Readout */
+.dnc-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  padding: 0 28px;
+}
+
+.dnc-center-label {
+  max-width: 112px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dnc-center-val {
+  margin: 2px 0 1px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.dnc-center-val small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.dnc-center-sub {
+  max-width: 118px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Hidden Slice Reset Strip */
+.dnc-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 0.71rem;
+  color: #64748b;
+}
+
+.dnc-reset-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #387ed1;
+  cursor: pointer;
+}
+
+.dnc-reset-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dnc-reset-btn:focus-visible {
+  outline: 2px solid #387ed1;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Interactive 2-Column Legend */
+.dnc-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 152px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.dnc-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 7px;
+  border-radius: 6px;
+  border: 1px solid #f1f5f9;
+  background-color: #f8fafc;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease,
+    opacity 0.14s ease;
+}
+
+.dnc-legend-item:hover,
+.dnc-legend-item.active {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.dnc-legend-item:focus-visible {
+  outline: 2px solid #387ed1;
+  outline-offset: -1px;
+}
+
+.dnc-legend-item.hidden {
+  opacity: 0.48;
+  background-color: #ffffff;
+}
+
+.dnc-legend-item.hidden .dnc-legend-name {
+  text-decoration: line-through;
+}
+
+.dnc-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dnc-legend-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dnc-legend-pct {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+@media (max-width: 340px) {
+  .dnc-legend {
+    grid-template-columns: 1fr;
+  }
+}

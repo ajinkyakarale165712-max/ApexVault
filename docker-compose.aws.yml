@@ -1,0 +1,32 @@
+# AWS EC2 Production Logging Override (Non-Blocking CloudWatch + Rotated Mongo Logs)
+# Usage on EC2:
+#   docker compose -f docker-compose.yml -f docker-compose.aws.yml up -d --no-build
+# Local macOS `docker compose up` ignores this file automatically.
+
+services:
+  mongodb:
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backend:
+    logging:
+      driver: "awslogs"
+      options:
+        awslogs-region: "ap-southeast-2"
+        awslogs-group: "/apexvault/production"
+        tag: "{{.Name}}-{{.ID}}"
+        mode: "non-blocking"
+        max-buffer-size: "4m"
+
+  web:
+    logging:
+      driver: "awslogs"
+      options:
+        awslogs-region: "ap-southeast-2"
+        awslogs-group: "/apexvault/production"
+        tag: "{{.Name}}-{{.ID}}"
+        mode: "non-blocking"
+        max-buffer-size: "4m"

@@ -1,0 +1,224 @@
+/* ============================================================================
+   PortfolioStressSimulator — Non-Destructive Market Shock Preview Styles
+   ============================================================================ */
+.pss-card {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #e2e8f0;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.pss-card.crash {
+  border-color: #fecaca;
+  background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%);
+}
+
+.pss-card.rally {
+  border-color: #bbf7d0;
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+}
+
+.pss-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pss-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.pss-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.pss-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #2563eb;
+  background-color: #eff6ff;
+  border: 1px solid #dbeafe;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.pss-subtitle {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+.pss-reset-btn {
+  flex-shrink: 0;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.pss-reset-btn:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.pss-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.pss-preset-chip {
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #475569;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.pss-preset-chip:hover {
+  border-color: #94a3b8;
+}
+
+.pss-preset-chip.active.neg {
+  background-color: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.pss-preset-chip.active.pos {
+  background-color: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+.pss-preset-chip.active.neutral {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.pss-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pss-bound {
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pss-bound.neg {
+  color: #b91c1c;
+}
+
+.pss-bound.pos {
+  color: #15803d;
+}
+
+.pss-slider {
+  flex: 1;
+  min-width: 110px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.pss-current-pill {
+  min-width: 52px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.pss-current-pill.neg {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.pss-current-pill.pos {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.pss-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  gap: 10px;
+}
+
+.pss-metric {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.pss-metric-label {
+  display: block;
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 3px;
+}
+
+.pss-metric-val {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.pss-metric-val.profit {
+  color: #15803d;
+}
+
+.pss-metric-val.loss {
+  color: #dc2626;
+}
+
+.pss-metric-val small {
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.pss-metric-sub {
+  display: block;
+  font-size: 0.69rem;
+  color: #64748b;
+}
